@@ -131,7 +131,6 @@ jobs:
             OpenRGBMchoseG75WiredPlugin.dll
             OpenRGBMchoseG75WirelessPlugin.dll
 
-
   release:
     name: Publish GitHub Release
     if: startsWith(github.ref, 'refs/tags/')

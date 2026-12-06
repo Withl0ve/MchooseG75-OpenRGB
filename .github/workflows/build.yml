@@ -94,26 +94,33 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
+          git clone --recursive --depth 1 https://github.com openrgb_src
 
-      - name: Install Qt
-        uses: jurplel/install-qt-action@v4
+      - name: Setup MSYS2 MinGW64
+        uses: msys2/setup-msys2@v2
         with:
-          version: '6.8.3'
-          arch: 'win64_msvc2022_64'
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-cmake
+            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-qt6-base
+            mingw-w64-x86_64-qt6-tools
+            mingw-w64-x86_64-hidapi
 
       - name: Build Plugins Dynamic Libraries
+        shell: msys2 {0}
         run: |
-          mkdir build
-          cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release
-          cmake --build . --config Release
+          mkdir build && cd build
+          cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
+          ninja
 
       - name: Copy Windows Plugins
         shell: bash
         run: |
-          cp build/Release/OpenRGBMchoseG75WiredPlugin.dll OpenRGBMchoseG75WiredPlugin.dll
-          cp build/Release/OpenRGBMchoseG75WirelessPlugin.dll OpenRGBMchoseG75WirelessPlugin.dll
+          cp build/OpenRGBMchoseG75WiredPlugin.dll OpenRGBMchoseG75WiredPlugin.dll
+          cp build/OpenRGBMchoseG75WirelessPlugin.dll OpenRGBMchoseG75WirelessPlugin.dll
 
       - name: Upload Windows Plugins Artifact
         uses: actions/upload-artifact@v4
@@ -122,6 +129,7 @@ jobs:
           path: |
             OpenRGBMchoseG75WiredPlugin.dll
             OpenRGBMchoseG75WirelessPlugin.dll
+
 
   release:
     name: Publish GitHub Release

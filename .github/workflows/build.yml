@@ -22,7 +22,7 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
+          git clone --recursive --depth 1 https://github.com openrgb_src
 
       - name: Install Build Dependencies (Qt 6)
         run: |
@@ -58,7 +58,7 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
+          git clone --recursive --depth 1 https://github.com openrgb_src
 
       - name: Install Build Dependencies (Qt 5)
         run: |
@@ -119,8 +119,8 @@ jobs:
       - name: Copy Windows Plugins
         shell: bash
         run: |
-          cp build/OpenRGBMchoseG75WiredPlugin.dll OpenRGBMchoseG75WiredPlugin.dll
-          cp build/OpenRGBMchoseG75WirelessPlugin.dll OpenRGBMchoseG75WirelessPlugin.dll
+          cp build/*OpenRGBMchoseG75WiredPlugin.dll OpenRGBMchoseG75WiredPlugin.dll
+          cp build/*OpenRGBMchoseG75WirelessPlugin.dll OpenRGBMchoseG75WirelessPlugin.dll
 
       - name: Upload Windows Plugins Artifact
         uses: actions/upload-artifact@v4
@@ -129,7 +129,6 @@ jobs:
           path: |
             OpenRGBMchoseG75WiredPlugin.dll
             OpenRGBMchoseG75WirelessPlugin.dll
-
 
   release:
     name: Publish GitHub Release

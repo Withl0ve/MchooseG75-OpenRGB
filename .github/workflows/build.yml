@@ -94,12 +94,13 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
+          git clone --recursive --depth 1 https://github.com openrgb_src
 
       - name: Setup MSYS2 MinGW64
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
+          path-type: inherit
           update: true
           install: >-
             mingw-w64-x86_64-gcc
@@ -110,7 +111,7 @@ jobs:
             mingw-w64-x86_64-hidapi
 
       - name: Build Plugins Dynamic Libraries
-        shell: msys2 {0}
+        shell: bash
         run: |
           mkdir build && cd build
           cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
@@ -129,6 +130,7 @@ jobs:
           path: |
             OpenRGBMchoseG75WiredPlugin.dll
             OpenRGBMchoseG75WirelessPlugin.dll
+
 
   release:
     name: Publish GitHub Release

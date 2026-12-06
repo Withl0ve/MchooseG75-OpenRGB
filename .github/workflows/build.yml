@@ -22,7 +22,7 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com openrgb_src
+          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
 
       - name: Install Build Dependencies (Qt 6)
         run: |
@@ -58,7 +58,7 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com openrgb_src
+          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
 
       - name: Install Build Dependencies (Qt 5)
         run: |
@@ -94,7 +94,7 @@ jobs:
 
       - name: Checkout OpenRGB Headers & Submodules
         run: |
-          git clone --recursive --depth 1 https://github.com openrgb_src
+          git clone --recursive --depth 1 https://github.com/CalcProgrammer1/OpenRGB.git openrgb_src
 
       - name: Setup MSYS2 MinGW64
         uses: msys2/setup-msys2@v2
